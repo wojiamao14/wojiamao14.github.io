@@ -76,11 +76,126 @@
         <label for="garden-search">搜索笔记</label>
         <input type="search" id="garden-search" placeholder="标题、标签或关键词">
         <div class="garden-result-bar">
-          <p id="garden-count" role="status">5 篇笔记</p>
+          <p id="garden-count" role="status">14 篇笔记</p>
           <button type="button" id="garden-reset" disabled>清除筛选</button>
         </div>
         <p id="garden-empty" hidden>没有找到符合条件的笔记。可以换个关键词或清除筛选。</p>
         <div class="garden-notes">
+          <details class="garden-note" data-note="math">
+            <summary>
+              <span class="garden-meta">数学 · 高等数学</span>
+              <strong>幂指极限里漏掉的二次项</strong>
+              <span>为什么算到 e/3 还差一步？</span>
+              <span class="garden-arrow" aria-hidden="true"></span>
+            </summary>
+            <p>求 x → 0 时 [(1+x)^(1/x) − e + ex/2] / x² 的极限。先把 ln(1+x) 展开到三次，除以 x 得 1 − x/2 + x²/3 + o(x²)。</p>
+            <p>令 u = −x/2 + x²/3 + o(x²)。代入 eᵘ = 1 + u + u²/2 + o(u²)，平方项还会贡献 x²/8。一次项抵消后，答案是 e(1/3 + 1/8) = 11e/24。</p>
+            <p>自测 · 若分母改成 x，原分子保持不变，剩下的首项是二次项，极限就是 0。</p>
+          </details>
+          <details class="garden-note" data-note="math">
+            <summary>
+              <span class="garden-meta">数学 · 高等数学</span>
+              <strong>tan x 的 2/15 从哪里来？</strong>
+              <span>把背诵题换成系数比较</span>
+              <span class="garden-arrow" aria-hidden="true"></span>
+            </summary>
+            <p>设 tan x = x + ax³ + bx⁵ + O(x⁷)。利用 tan x cos x = sin x，先比较 x³ 的系数，得 a − 1/2 = −1/6，所以 a = 1/3。</p>
+            <p>再比较 x⁵ 的系数，b − a/2 + 1/24 = 1/120。代入 a，得到 b = 1/120 + 1/6 − 1/24 = 2/15。</p>
+            <p>自测 · (tan x − x − x³/3) / x⁵ 在零点的极限正好是 2/15。</p>
+          </details>
+          <details class="garden-note" data-note="math">
+            <summary>
+              <span class="garden-meta">数学 · 高等数学</span>
+              <strong>中值定理里的 ξ 在哪里？</strong>
+              <span>用割线斜率找切点</span>
+              <span class="garden-arrow" aria-hidden="true"></span>
+            </summary>
+            <p>f(x) = ln x 在 [1,e] 上连续、在 (1,e) 内可导。两端的割线斜率为 1/(e−1)。由拉格朗日中值定理，存在 ξ 使 1/ξ = 1/(e−1)，所以 ξ = e−1。</p>
+            <p>验算 · 1 &lt; e−1 &lt; e。这里导数严格递减，所以只有一个这样的点。一般情形下，定理只保证存在。</p>
+          </details>
+          <details class="garden-note" data-note="math">
+            <summary>
+              <span class="garden-meta">数学 · 高等数学</span>
+              <strong>怎样积分 1/sin t？</strong>
+              <span>给 cos t 凑一个微分</span>
+              <span class="garden-arrow" aria-hidden="true"></span>
+            </summary>
+            <p>在 sin t ≠ 0 的区间上，把分子分母同乘 sin t，得到 sin t / (1−cos²t)。令 u = cos t，原积分变成 −∫ du/(1−u²)。</p>
+            <p>拆成部分分式后得到 ½ ln ∣(1−cos t)/(1+cos t)∣ + C，也就是 ln ∣tan(t/2)∣ + C。</p>
+            <p>验算 · 对结果求导，得到 1/[2 sin(t/2) cos(t/2)] = 1/sin t。</p>
+          </details>
+          <details class="garden-note" data-note="math">
+            <summary>
+              <span class="garden-meta">数学 · 高等数学</span>
+              <strong>分离变量时，哪些解被除掉了？</strong>
+              <span>先找常数解，再做积分</span>
+              <span class="garden-arrow" aria-hidden="true"></span>
+            </summary>
+            <p>把 y′ = sin((x−y)/2) − sin((x+y)/2) 用和差化积改写为 y′ = −2 cos(x/2) sin(y/2)。若 sin(y/2) = 0，就得到常数解 y = 2kπ，k 为整数。</p>
+            <p>在其余区间上，dy/sin(y/2) = −2 cos(x/2) dx。令 t = y/2，左边积分为 2 ln ∣tan(y/4)∣，于是 ln ∣tan(y/4)∣ = −2 sin(x/2) + C。</p>
+            <p>检查 · 把 y = π 代回原式，右边随 x 变化，因此它不是常数解。</p>
+          </details>
+          <details class="garden-note" data-note="math">
+            <summary>
+              <span class="garden-meta">数学 · 线性代数</span>
+              <strong>含参数行列式怎样少算两行？</strong>
+              <span>先找相同的部分</span>
+              <span class="garden-arrow" aria-hidden="true"></span>
+            </summary>
+            <p>三行分别为 (1,1,1)、(1,a,1)、(1,1,b)。第二行和第三行各减第一行，得到上三角矩阵，对角线为 1、a−1、b−1。</p>
+            <p>行列式为 (a−1)(b−1)。当 a = 1 或 b = 1 时，原矩阵有两行相同。若两者都为 1，矩阵的秩为 1。只有一个为 1 时，秩为 2。</p>
+          </details>
+          <details class="garden-note" data-note="math">
+            <summary>
+              <span class="garden-meta">数学 · 线性代数</span>
+              <strong>对角为零，其余全是 x</strong>
+              <span>沿两个方向看 n 阶行列式</span>
+              <span class="garden-arrow" aria-hidden="true"></span>
+            </summary>
+            <p>设 n ≥ 2。矩阵作用在全 1 向量上，每一行的和是 (n−1)x。对任意分量和为零的向量 v，第 i 个输出是除了 vᵢ 以外各项之和乘 x，即 −xvᵢ。</p>
+            <p>这两个子空间的维数分别是 1 和 n−1，合起来覆盖整个实向量空间。行列式等于 (n−1)x(−x)^(n−1)。取 n = 2，结果为 −x²，和直接计算一致。</p>
+          </details>
+          <details class="garden-note" data-note="cs">
+            <summary>
+              <span class="garden-meta">计算机 · C 语言</span>
+              <strong>数组名和指针差在哪儿？</strong>
+              <span>用 sizeof 区分对象和地址</span>
+              <span class="garden-arrow" aria-hidden="true"></span>
+            </summary>
+            <p>写下 int a[10] = {0}; int *p = a;。初始化 p 时，a 转成指向首元素的指针。访问 a[2] 和 p[2] 都能取得第三个整数。</p>
+            <p>sizeof a 计算十个整数的总大小，sizeof p 计算指针自身的大小。把数组作为函数形参写成 int a[] 时，参数会调整为 int *，所以要另传长度。</p>
+            <p>自测 · p++ 可以让指针改指下一项。a++ 不合法，因为数组名不能这样赋值。</p>
+          </details>
+          <details class="garden-note" data-note="cs">
+            <summary>
+              <span class="garden-meta">计算机 · C 语言</span>
+              <strong>字符串为什么可以换个地址？</strong>
+              <span>分清字符内容和指针变量</span>
+              <span class="garden-arrow" aria-hidden="true"></span>
+            </summary>
+            <p>const char *p = "Hello"; 之后可以写 p = "World";。这次赋值改了 p 保存的地址。通过 p 写入 p[0] 则受到 const 限制。</p>
+            <p>如果要改字符，使用 char s[] = "Hello"; 再写 s[0] = 'Y';，结果是 Yello。这个数组有六个元素，最后一个留给字符串结束符。</p>
+          </details>
+          <details class="garden-note" data-note="cs">
+            <summary>
+              <span class="garden-meta">计算机 · C 语言</span>
+              <strong>void * 转回去以后，谁变了？</strong>
+              <span>跟踪一次原地修改</span>
+              <span class="garden-arrow" aria-hidden="true"></span>
+            </summary>
+            <p>int a = 19; void *p = &amp;a; 此时 p 保存 a 的地址。执行 *(int *)p /= 2; 时，先把地址转回 int *，再解引用，最后把整数商 9 写回 a。</p>
+            <p>这里能按 int 读取，是因为原对象就是 int。换成 double 对象就需要匹配的指针类型。单纯转换指针类型不会把对象的值转换成另一种数值类型。</p>
+          </details>
+          <details class="garden-note" data-note="cs">
+            <summary>
+              <span class="garden-meta">计算机 · C 语言</span>
+              <strong>为什么同样· 前端开发结果是 4.5？</strong>
+              <span>看类型转换发生在哪一步</span>
+              <span class="garden-arrow" aria-hidden="true"></span>
+            </summary>
+            <p>令 int a = 5, b = 2;。表达式 (double)(a / b) + a / 2.0 的左半边先做整数除法，得到 2，再转为 2.0。右半边有浮点操作数，得到 2.5。相加是 4.5。</p>
+            <p>自测 · 把左边换成 (double)a / b，结果会变成 5.0。括号的位置决定了小数部分能否保留。</p>
+          </details>
           <details class="garden-note" data-note="cs">
             <summary>
               <span class="garden-meta">计算机 · 前端开发</span>
@@ -88,26 +203,8 @@
               <span>用知识花园做一次小实验</span>
               <span class="garden-arrow" aria-hidden="true"></span>
             </summary>
-            <p>试着输入「  C++   基础  」。搜索会去掉首尾空格，再把连续的空白合成一个空格。笔记正文也经过同样的处理，所以两边的排版差异不会影响匹配。</p>
-            <p>再试试「C++ 整理」。这两个词中间隔着「基础知识」，连续匹配就找不到了。要让它命中，可以把查询拆成几个词，逐个检查它们是否都出现在笔记里。</p>
-          </details>
-          <details class="garden-note" data-note="math">
-            <summary>
-              <span class="garden-meta">数学 · 线性代数 · 示例</span>
-              <strong>矩阵与线性变换</strong>
-              <span>从几何视角理解矩阵的本质</span>
-              <span class="garden-arrow" aria-hidden="true"></span>
-            </summary>
-            <p>矩阵的每一列描述一个基向量变换后的去向。例如，把平面上的两个基向量分别拉伸到原长的两倍和三倍，单位正方形就会变成宽为 2、高为 3 的矩形。</p>
-          </details>
-          <details class="garden-note" data-note="cs">
-            <summary>
-              <span class="garden-meta">计算机 · C++ · 示例</span>
-              <strong>C++ 基础知识整理</strong>
-              <span>变量、函数与基础语法</span>
-              <span class="garden-arrow" aria-hidden="true"></span>
-            </summary>
-            <p>用 int 声明整数变量。把重复计算写成函数，例如 int square(int x) { return x * x; }，调用 square(3) 会得到 9。</p>
+            <p>试着输入「  计算机   ·   前端开发  」。搜索会去掉首尾空格，再把连续的空白合成一个空格。笔记正文也经过同样的处理，所以两边的排版差异不会影响匹配。</p>
+            <p>再输入「矩阵 行列式」。即使两个词都出现在同一篇笔记里，中间隔着其他文字时也无法连续匹配。试着只搜「行列式」，对比结果。</p>
           </details>
           <details class="garden-note" data-note="ai">
             <summary>
@@ -117,15 +214,6 @@
               <span class="garden-arrow" aria-hidden="true"></span>
             </summary>
             <p>神经网络通过多层变换提取特征。Transformer 使用自注意力，让每个词元根据上下文汇集其他词元的信息，例如借助句中其他词判断一个多义词的含义。</p>
-          </details>
-          <details class="garden-note" data-note="math">
-            <summary>
-              <span class="garden-meta">数学 · 高等数学 · 示例</span>
-              <strong>导数与微分的理解</strong>
-              <span>从变化率到局部线性近似</span>
-              <span class="garden-arrow" aria-hidden="true"></span>
-            </summary>
-            <p>导数描述函数的瞬时变化率。以 f(x) = x² 为例，在 x = 2 附近，输入变化 Δx 带来的输出变化约为 4Δx，误差是 (Δx)²。</p>
           </details>
           <details class="garden-note" data-note="eng">
             <summary>
@@ -141,11 +229,11 @@
     </div>
     <section id="entry-2" class="garden-review" aria-labelledby="garden-review-title" tabindex="-1">
       <h2 id="garden-review-title">阶段复盘</h2>
-      <p>以下时间线仅为演示。</p>
+      <p>合上笔记，从下面三个问题开始。</p>
       <ol class="garden-timeline">
-        <li><time datetime="2026-11">NOV 2026</time><h3>探索新的学习方向</h3><p>尝试从一个小问题出发，比较不同学习方向各自需要哪些基础。</p></li>
-        <li><time datetime="2026-10">OCT 2026</time><h3>适应大学学习节奏</h3><p>在每周回顾中标出还没掌握的概念，并安排时间重做一道相关练习。</p></li>
-        <li><time datetime="2026-09">SEP 2026</time><h3>新的开始</h3><p>整理课程资料和学习目标，为每门课留出记录疑问的位置。</p></li>
+        <li><h3>高数 · 抵消以后还剩几阶？</h3><p>把 (1+x)^(1/x) 写成指数形式，分别找出二次项的两个来源。再给分离变量时除掉的因子单独列一行，检查常数解。</p></li>
+        <li><h3>线代 · 先看哪一行？</h3><p>把参数取成 1，观察哪两行重合。再恢复参数，用行变换解释刚才看到的零点。</p></li>
+        <li><h3>C 语言 · 变量从哪一步开始变化？</h3><p>在纸上分别写出地址、对象和表达式的类型。把 19 换成 18，看看哪两种除法会暂时给出一样的结果。</p></li>
       </ol>
     </section>
     <p class="garden-signoff" lang="en">Knowledge takes time to grow.</p>
