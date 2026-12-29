@@ -495,3 +495,25 @@ nav [aria-current="page"] { color: var(--green); font-weight: 700; text-decorati
 .coming h1 { font-size: clamp(2rem, 7vw, 4.5rem); margin-block: .4em; }
 .coming-note { font-style: italic; }
 .coming a { display: inline-block; padding: .65rem; color: inherit; text-decoration: underline; }
+
+.quick-read, .works .work-index a {
+  display: inline-block;
+  padding: .65rem 0 .3rem;
+  border-bottom: 1px solid currentColor;
+  color: inherit;
+  font-size: .95rem;
+  font-weight: 500;
+  text-decoration: none;
+}
+.works .work-index { display: flex; flex-wrap: wrap; gap: .5rem 1.6rem; margin: 1rem 0 3rem; }
+.works h2, #entry-1, #entry-2, #about, #explore { scroll-margin-top: 5rem; }
+.home-page .identity-card, .home-page .explore-card, .garden-notes .garden-note {
+  box-shadow: none;
+  border-radius: 14px;
+}
+.home-page .about-intro, .works .lead { line-height: 1.85; text-wrap: pretty; }
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+  .quick-read, .works .work-index a { transition: transform .2s ease; }
+  .quick-read:hover, .works .work-index a:hover { transform: translateY(-2px); }
+}

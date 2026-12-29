@@ -6,6 +6,7 @@
   <meta name="description" content="记录从想法到作品的过程。">
   <title>项目 · mypage</title>
   <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="projects.css">
 </head>
 <body class="section-page">
   <a class="skip" href="#main">跳到正文</a>
@@ -13,19 +14,41 @@
     <a class="brand" href="index.html"><span aria-hidden="true"></span>mypage</a>
     <nav aria-label="主导航"><a href="index.html#about">关于</a><a href="learning.html">学习</a><a href="projects.html" aria-current="page">项目</a><a href="blog.html">博客</a><a href="life.html">生活</a></nav>
   </header>
-  <main class="shell coming" id="main">
-    <section aria-labelledby="title">
-      <span id="entries" class="coming-anchor"></span>
-      <span id="entry-1" class="coming-anchor"></span>
-      <span id="entry-2" class="coming-anchor"></span>
-      <svg class="coming-sprout" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <path d="M32 54V32m0 4C17 36 10 28 10 16c14 0 22 7 22 20Zm0-4c0-14 8-22 22-22 0 14-8 22-22 22ZM19 54h26"/>
-      </svg>
-      <p class="coming-kicker">COMING SOMEDAY</p>
-      <h1 id="title">这里还在生长。</h1>
-      <p>该栏目待开发，未来会在这里留下新的内容。</p>
-      <p class="coming-note" lang="en">Still growing.</p>
-      <a href="index.html">返回首页</a>
+  <main class="shell works" id="main">
+    <p class="eyebrow">PROJECTS</p>
+    <h1>项目</h1>
+    <p class="lead">从整理自己的笔记，到设计两个人一起玩的空间。</p>
+    <nav class="work-index" aria-label="项目直达"><a href="#entry-1">mypage</a><a href="#courtyard">我们之间</a><a href="#tree">心愿树</a><a href="#game">恋心</a></nav>
+    <div id="entries">
+      <article id="entry-1">
+        <span>01 ／ 个人网站</span>
+        <h2>mypage</h2>
+        <p>把散落的学习笔记种进知识花园。可以按领域浏览，用关键词找回一条笔记，再看看这一阶段学了什么。</p>
+        <a href="learning.html">逛逛知识花园 →</a>
+      </article>
+      <article>
+        <span>02 ／ 互动场景</span>
+        <h2 id="courtyard">我们之间</h2>
+        <p>从庭院走进小屋，点亮一盏灯，在书桌上写信，或把共同的回忆贴上照片墙。想一起玩的时候，找找两只小狗。</p>
+        <a hidden class="try-local" data-local-href="/">走进庭院 →</a>
+      </article>
+      <article>
+        <span>03 ／ 愿望清单</span>
+        <h2 id="tree">心愿树</h2>
+        <p>把想一起做的事挂上树枝。愿望实现时，留下一段开花记录。记不清标题时，留言里的一句话也能帮你找到它。</p>
+        <a hidden class="try-local" data-local-href="/#wishing-tree">去看心愿树 →</a>
+      </article>
+      <article>
+        <span>04 ／ 双人游戏</span>
+        <h2 id="game">恋心</h2>
+        <p>猜一猜对方会怎么选，试着同时说出同一句话，或一起打出心跳节奏。每局结束后，可以换个游戏继续玩。</p>
+        <a hidden class="try-local" data-local-href="/play/">进入游戏大厅 →</a>
+      </article>
+    </div>
+    <section id="entry-2" class="notes" aria-labelledby="notes-title">
+      <h2 id="notes-title">项目记录</h2>
+      <details><summary>如何从小屋进入游戏，再回到原处？</summary><p>小狗是游戏入口。返回时，网址里的位置标记让小屋重新打开小狗面板。游戏房间由独立服务管理，回到小屋时无需把房间信息传给它。</p></details>
+      <details><summary>心愿越来越多，怎样找到以前写下的一条？</summary><p>先按状态和分类缩小范围，再输入几个用空格隔开的关键词。搜索会同时检查标题、描述、日期、分类、留言和开花记录。</p></details>
     </section>
   </main>
   <footer class="shell footer"><a href="index.html">mypage</a><a href="#top">回到顶部</a></footer>

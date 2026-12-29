@@ -81,6 +81,16 @@
         </div>
         <p id="garden-empty" hidden>没有找到符合条件的笔记。可以换个关键词或清除筛选。</p>
         <div class="garden-notes">
+          <details class="garden-note" data-note="cs">
+            <summary>
+              <span class="garden-meta">计算机 · 前端开发</span>
+              <strong>搜索框里的空格怎么处理？</strong>
+              <span>用知识花园做一次小实验</span>
+              <span class="garden-arrow" aria-hidden="true"></span>
+            </summary>
+            <p>试着输入「  C++   基础  」。搜索会去掉首尾空格，再把连续的空白合成一个空格。笔记正文也经过同样的处理，所以两边的排版差异不会影响匹配。</p>
+            <p>再试试「C++ 整理」。这两个词中间隔着「基础知识」，连续匹配就找不到了。要让它命中，可以把查询拆成几个词，逐个检查它们是否都出现在笔记里。</p>
+          </details>
           <details class="garden-note" data-note="math">
             <summary>
               <span class="garden-meta">数学 · 线性代数 · 示例</span>
